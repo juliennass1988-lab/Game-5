@@ -1,0 +1,70 @@
+:root {
+  color: #edf7ef;
+  background: #071311;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.4;
+  font-weight: 500;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { min-height: 100%; margin: 0; }
+body { min-width: 320px; overflow-x: hidden; background: radial-gradient(circle at top, #183c34 0, #071311 52%); }
+button { min-height: 44px; border: 1px solid #4f7f70; border-radius: 14px; padding: 0.75rem 1rem; color: #f4fff7; background: #1d443b; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.2); }
+button:hover:not(:disabled), button:focus-visible { border-color: #a8f0cc; transform: translateY(-1px); }
+button:disabled { cursor: not-allowed; opacity: .45; }
+.primary { background: linear-gradient(135deg, #d49e38, #f3d66b); color: #192019; border-color: #ffe79a; }
+.ghost { background: transparent; box-shadow: none; padding-inline: .8rem; }
+.danger { background: #512337; border-color: #a94e79; }
+.app-shell { width: min(1180px, 100%); margin: 0 auto; padding: .75rem; }
+.topbar { display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .35rem 0 1rem; }
+.logo-mark { color: #f3d66b; margin-right: .35rem; }
+.screen { display: grid; gap: 1rem; }
+.centered { min-height: calc(100vh - 86px); place-items: center; }
+.card { width: 100%; border: 1px solid rgba(164, 240, 204, .22); border-radius: 24px; padding: 1rem; background: rgba(10, 28, 24, .86); box-shadow: 0 16px 50px rgba(0,0,0,.28); backdrop-filter: blur(12px); }
+.wide { max-width: 880px; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2rem, 10vw, 4.6rem); line-height: .95; letter-spacing: -.06em; }
+h2 { font-size: 1.1rem; color: #bfead7; }
+.hero p, .tutorial-card p { color: #c7ded4; font-size: 1.05rem; }
+.menu-actions, .row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.menu-actions > button, .row > button { flex: 1 1 150px; }
+.menu-screen { grid-template-columns: 1fr; }
+.stat-grid { display: grid; grid-template-columns: 1fr auto; gap: .6rem .9rem; align-items: center; }
+.stat-grid span, .stat-row span { color: #abcfc0; }
+.stat-grid strong, .stat-row strong { color: #fff4b5; }
+.relic-grid, .choice-grid { display: grid; gap: .75rem; }
+.relic, .choice { text-align: left; display: grid; gap: .3rem; background: #142f2a; }
+.relic span, .choice span, small, .hint { color: #b9d7cb; }
+.relic em { color: #f3d66b; font-style: normal; }
+.relic.selected, .tile-card.selected { outline: 3px solid #f3d66b; background: #244f45; }
+.tutorial-art { display: grid; place-items: center; min-height: 130px; margin: 1rem 0; border-radius: 20px; background: #102b25; color: #f7e58b; font-size: clamp(2rem, 12vw, 4rem); }
+.eyebrow { color: #f3d66b; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.game-layout { display: grid; gap: 1rem; align-items: start; }
+.board-panel { display: grid; gap: .6rem; }
+#gameCanvas { width: min(96vw, 680px); aspect-ratio: 1; border: 1px solid rgba(164,240,204,.24); border-radius: 22px; box-shadow: 0 18px 60px rgba(0,0,0,.35); touch-action: manipulation; background: #102b25; }
+.message { min-height: 1.5rem; margin: 0; color: #f3d66b; text-align: center; }
+.side-panel { display: grid; gap: 1rem; }
+.hud { display: grid; gap: .45rem; }
+.stat-row { display: flex; justify-content: space-between; gap: 1rem; }
+.hand { display: grid; grid-template-columns: 1fr; gap: .65rem; }
+.tile-card { display: grid; grid-template-columns: auto 1fr; gap: .25rem .7rem; align-items: center; text-align: left; padding: .75rem; }
+.tile-card small { grid-column: 2; }
+.tile-glyph { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #0d211d; color: #9ff6ff; font-size: 1.7rem; }
+
+@media (min-width: 700px) {
+  .menu-screen { grid-template-columns: 1.3fr .7fr; }
+  .menu-screen .wide { grid-column: 1 / -1; }
+  .relic-grid, .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hand { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .app-shell { padding: 1rem; }
+  .game-layout { grid-template-columns: minmax(520px, 680px) minmax(320px, 1fr); }
+  #gameCanvas { width: min(62vw, 680px); }
+  .hand { grid-template-columns: 1fr; }
+  .menu-screen { grid-template-columns: 1.1fr .9fr; }
+  .relic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

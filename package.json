@@ -1,0 +1,16 @@
+{
+  "name": "signal-grove",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ensure-vite-shim.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ensure-vite-shim.mjs",
+    "build": "tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
